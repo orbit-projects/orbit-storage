@@ -18,13 +18,21 @@ classifiers = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8,<10", "ruff>=0.8,<1", "mypy>=1.13,<2"]
+dev = [
+  "pytest>=8,<10",
+  "pytest-asyncio>=0.24,<2",
+  "ruff>=0.8,<1",
+  "mypy>=1.13,<3",
+  "pip-audit>=2.9,<3",
+]
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/orbit_storage"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 
 [tool.ruff]
 line-length = 100
