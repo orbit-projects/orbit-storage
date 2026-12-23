@@ -40,3 +40,28 @@ Follow the repository contribution guide, governance, code of conduct, and secur
 fixtures credential-free, examples explicit about object lifetime, and error messages free of
 provider secrets. Report exact local checks and distinguish them from hosted CI or cloud release
 validation.
+
+## Release readiness
+
+The package manifest currently declares `0.1.0a1`; the upstream repository has no Git tag. CI runs
+the Python 3.11–3.14 matrix, audits dependencies, and builds a wheel and source distribution, but
+there is no package-publishing workflow. These checks do not verify clean installation from the
+built files or release provenance.
+
+Before a release:
+
+- Update the package version and changelog. Review the Python range, Pydantic and development
+  dependency bounds, license metadata, and packaged README.
+- Require the hosted matrix, dependency audit, and wheel/source builds on the exact release commit.
+- Install and exercise both built distributions in a clean environment. Inspect their contents and
+  metadata, including `Requires-Python` and the declared dependencies.
+- Verify compatible versions of the S3, GCS, and Azure adapters against the candidate contract.
+  Check streaming ownership, cancellation-safe cleanup, bounded metadata, and provider-specific
+  semantics using deterministic clients. Keep encryption, retention, conditional writes, versioning,
+  and consistency guarantees explicit where adapters differ.
+- Add and review a protected publishing workflow with artifact provenance and short-lived
+  credentials, such as trusted publishing with OIDC where the registry supports it. Verify registry
+  ownership and release permissions before enabling publication.
+
+Do not claim provider features through the shared contract unless every supported adapter can honor
+them or the documentation marks them as provider-specific.
