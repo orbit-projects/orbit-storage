@@ -44,17 +44,19 @@ validation.
 ## Release readiness
 
 The package manifest currently declares `0.1.0a1`; the upstream repository has no Git tag. CI runs
-the Python 3.11–3.14 matrix, audits dependencies, and builds a wheel and source distribution, but
-there is no package-publishing workflow. These checks do not verify clean installation from the
-built files or release provenance.
+the Python 3.11–3.14 matrix, audits dependencies, builds a wheel and source distribution, and
+installs each archive into a separate temporary target without resolving dependencies before
+verifying imports. There is no package-publishing workflow, and these checks do not verify clean
+installation against a separately released dependency set or release provenance.
 
 Before a release:
 
 - Update the package version and changelog. Review the Python range, Pydantic and development
   dependency bounds, license metadata, and packaged README.
 - Require the hosted matrix, dependency audit, and wheel/source builds on the exact release commit.
-- Install and exercise both built distributions in a clean environment. Inspect their contents and
-  metadata, including `Requires-Python` and the declared dependencies.
+- Install and exercise both built distributions in a clean environment against the declared
+  dependencies. Inspect their contents and metadata, including `Requires-Python` and the dependency
+  bounds.
 - Verify compatible versions of the S3, GCS, and Azure adapters against the candidate contract.
   Check streaming ownership, cancellation-safe cleanup, bounded metadata, and provider-specific
   semantics using deterministic clients. Keep encryption, retention, conditional writes, versioning,
