@@ -1,6 +1,6 @@
 # Orbit Storage
 
-The `orbit-projects-storage` distribution, built from the `orbit-storage` repository, defines a
+The `orbit-framework-storage` distribution, built from the `orbit-storage` repository, defines a
 provider-neutral asynchronous object storage capability. Its Python import namespace remains
 `orbit_storage`. It has no cloud SDK, HTTP client, filesystem backend, or dependency on Orbit Core.
 The separately installable
@@ -9,7 +9,7 @@ The separately installable
 need the contract.
 
 ```bash
-python -m pip install orbit-projects-storage
+python -m pip install orbit-framework-storage
 ```
 
 ```python

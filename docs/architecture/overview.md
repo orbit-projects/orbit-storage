@@ -2,7 +2,7 @@
 
 ## Package boundaries
 
-The `orbit-projects-storage` distribution, built from this `orbit-storage` repository, defines
+The `orbit-framework-storage` distribution, built from this `orbit-storage` repository, defines
 provider-neutral object metadata, upload/download stream contracts,
 pagination inputs, and shared errors. It has no cloud SDK, HTTP client, credentials, or Core
 dependency. Provider adapters own vendor SDKs, bucket/container configuration, authentication,

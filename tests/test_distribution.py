@@ -22,5 +22,5 @@ def test_distribution_identity_preserves_import_namespace() -> None:
     root = Path(__file__).parents[1]
     project = tomllib.loads((root / "pyproject.toml").read_text(encoding="utf-8"))["project"]
 
-    assert project["name"] == "orbit-projects-storage"
+    assert project["name"] == "orbit-framework-storage"
     assert (root / "src" / "orbit_storage" / "__init__.py").is_file()

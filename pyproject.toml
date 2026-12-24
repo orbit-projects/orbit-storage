@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "orbit-projects-storage"
+name = "orbit-framework-storage"
 version = "0.1.0a1"
 description = "Provider-neutral asynchronous object storage capability for Orbit."
 readme = "README.md"
