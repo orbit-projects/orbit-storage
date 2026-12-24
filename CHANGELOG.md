@@ -6,8 +6,8 @@ All notable changes to Orbit Storage are recorded here.
 
 ### Changed
 
-- Rename the distribution to `orbit-projects-storage` because the public `orbit-storage` name is
-  owned by an unrelated package. Keep the `orbit_storage` Python import namespace unchanged.
+- Use the `orbit-framework-storage` distribution prefix. Keep the `orbit_storage` Python import
+  namespace unchanged.
 
 ### Added
 
