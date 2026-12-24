@@ -3,7 +3,7 @@ requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
 
 [project]
-name = "orbit-storage"
+name = "orbit-projects-storage"
 version = "0.1.0a1"
 description = "Provider-neutral asynchronous object storage capability for Orbit."
 readme = "README.md"
@@ -16,6 +16,12 @@ classifiers = [
   "Programming Language :: Python :: 3",
   "Typing :: Typed",
 ]
+
+[project.urls]
+Source = "https://github.com/orbit-projects/orbit-storage"
+Issues = "https://github.com/orbit-projects/orbit-storage/issues"
+Documentation = "https://github.com/orbit-projects/orbit-storage/tree/main/docs"
+Security = "https://github.com/orbit-projects/orbit-storage/security/policy"
 
 [project.optional-dependencies]
 dev = [
