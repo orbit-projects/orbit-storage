@@ -2,7 +2,8 @@
 
 ## Package boundaries
 
-`orbit-storage` defines provider-neutral object metadata, upload/download stream contracts,
+The `orbit-projects-storage` distribution, built from this `orbit-storage` repository, defines
+provider-neutral object metadata, upload/download stream contracts,
 pagination inputs, and shared errors. It has no cloud SDK, HTTP client, credentials, or Core
 dependency. Provider adapters own vendor SDKs, bucket/container configuration, authentication,
 transport, retries, and provider-specific failure translation.
@@ -81,5 +82,6 @@ common method signature.
   exceptions.
 - `src/orbit_storage/__init__.py`: documented public imports.
 
-The package is alpha, supports Python `>=3.11,<3.15`, and depends on Pydantic 2.9 or newer
-within major version 2. Its public contract can change before a stable release.
+The distribution is alpha, supports Python `>=3.11,<3.15`, and depends on Pydantic 2.9 or newer
+within major version 2. Import it through the unchanged `orbit_storage` namespace. Its public
+contract can change before a stable release.

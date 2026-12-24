@@ -1,13 +1,15 @@
 # Orbit Storage
 
-`orbit-storage` defines a provider-neutral asynchronous object storage capability. It has no cloud
-SDK, HTTP client, filesystem backend, or dependency on Orbit Core. The separately installable
+The `orbit-projects-storage` distribution, built from the `orbit-storage` repository, defines a
+provider-neutral asynchronous object storage capability. Its Python import namespace remains
+`orbit_storage`. It has no cloud SDK, HTTP client, filesystem backend, or dependency on Orbit Core.
+The separately installable
 `orbit-storage-s3`, `orbit-storage-gcs`, and `orbit-storage-azure` packages implement the
 `ObjectStore` protocol without making vendor dependencies mandatory for applications that only
 need the contract.
 
 ```bash
-python -m pip install orbit-storage
+python -m pip install orbit-projects-storage
 ```
 
 ```python
