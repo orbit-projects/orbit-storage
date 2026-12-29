@@ -98,7 +98,9 @@ class ObjectInfo(BaseModel):
             if not isinstance(key, str) or not isinstance(item, str):
                 raise ValueError("Object metadata keys and values must be strings.")
             if not key or len(key) > _MAX_METADATA_TEXT or len(item) > _MAX_METADATA_TEXT:
-                raise ValueError("Object metadata keys and values must be bounded and non-empty.")
+                raise ValueError(
+                    "Object metadata keys must be non-empty and key/value text bounded."
+                )
             if any(ord(char) < 32 or ord(char) == 127 for char in key + item):
                 raise ValueError("Object metadata cannot contain control characters.")
             normalized[key] = item

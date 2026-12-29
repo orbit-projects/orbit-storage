@@ -52,10 +52,10 @@ def test_object_info_validates_bounded_metadata_and_is_immutable() -> None:
         size_bytes=4,
         content_type="text/plain",
         modified_at=datetime.now(UTC),
-        metadata={"team": "platform"},
+        metadata={"team": "platform", "empty-value": ""},
     )
-    assert info.metadata == {"team": "platform"}
-    assert info.model_dump(mode="json")["metadata"] == {"team": "platform"}
+    assert info.metadata == {"team": "platform", "empty-value": ""}
+    assert info.model_dump(mode="json")["metadata"] == {"team": "platform", "empty-value": ""}
     with pytest.raises(ValidationError):
         info.size_bytes = 5  # type: ignore[misc]
     with pytest.raises(TypeError):
