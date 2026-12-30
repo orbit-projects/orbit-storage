@@ -76,12 +76,7 @@ multipart limits, and exact pagination behavior remain provider-specific. Use an
 surface where the shared protocol is insufficient; do not infer identical cloud semantics from a
 common method signature.
 
-## Source layout and compatibility
+## Compatibility
 
-- `src/orbit_storage/contracts.py`: validated value models, reader/store protocols, and shared
-  exceptions.
-- `src/orbit_storage/__init__.py`: documented public imports.
-
-The distribution is alpha, supports Python `>=3.11,<3.15`, and depends on Pydantic 2.9 or newer
-within major version 2. Import it through the unchanged `orbit_storage` namespace. Its public
-contract can change before a stable release.
+The package supports Python `>=3.11,<3.15` and Pydantic 2.x. Import the public contract through
+the `orbit_storage` namespace. Its API can change before a stable release.

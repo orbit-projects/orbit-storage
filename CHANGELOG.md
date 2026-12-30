@@ -6,6 +6,8 @@ All notable changes to Orbit Storage are recorded here.
 
 ### Changed
 
+- Remove source-tree inventories from the architecture guide.
+
 - Use the `orbit-framework-storage` distribution prefix. Keep the `orbit_storage` Python import
   namespace unchanged.
 
